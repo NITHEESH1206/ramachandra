@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations — Hotel Ramachandra Coonoor</title>
+    <meta name="description" content="Reserve your table at Hotel Ramachandra Coonoor for an unforgettable Tamil dining experience.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%238B2331'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='55' fill='%23D4A574' text-anchor='middle' font-weight='600'%3ER%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Italianno&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .reservation-page {
+            padding: 6rem 0;
+            background: var(--color-bg);
+        }
+        .reservation-card {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            background: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .reservation-side {
+            background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: var(--color-cream);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 700px;
+        }
+        .reservation-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 7, 5, 0.8) 0%, rgba(139, 35, 49, 0.6) 100%);
+        }
+        .reservation-side > * { position: relative; z-index: 1; }
+        .reservation-side h2 {
+            color: var(--color-cream);
+            margin-bottom: 1rem;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+        .reservation-side h2 em {
+            color: var(--color-secondary);
+            font-style: italic;
+        }
+        .reservation-info-list {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .reservation-info-list li {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .reservation-info-list li i {
+            width: 40px;
+            height: 40px;
+            background: rgba(244, 232, 216, 0.1);
+            border: 1px solid rgba(244, 232, 216, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-secondary);
+            flex-shrink: 0;
+        }
+        .reservation-info-list li div { padding-top: 6px; }
+        .reservation-info-list li strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--color-cream);
+            margin-bottom: 2px;
+        }
+        .reservation-info-list li span {
+            color: rgba(244, 232, 216, 0.75);
+            font-size: 0.9rem;
+        }
+        .reservation-quote {
+            border-top: 1px solid rgba(244, 232, 216, 0.2);
+            padding-top: 2rem;
+            font-style: italic;
+            color: rgba(244, 232, 216, 0.85);
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .reservation-content {
+            padding: 4rem 3.5rem;
+        }
+        .reservation-content h3 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 0.5rem;
+        }
+        .reservation-content h3 em {
+            color: var(--color-primary);
+            font-style: italic;
+        }
+        .reservation-content p {
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+        .form-grid-light {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group-light {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .form-group-light.full { grid-column: span 2; }
+        .form-group-light label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+        .form-control-light {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background: var(--color-bg-warm);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: var(--color-dark);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+        .form-control-light:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(139, 35, 49, 0.08);
+        }
+        select.form-control-light {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238B2331' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.25rem center;
+            padding-right: 2.5rem;
+        }
+        textarea.form-control-light { min-height: 120px; resize: vertical; }
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-bg-warm);
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+        .guest-counter button {
+            width: 38px;
+            height: 38px;
+            background: var(--color-white);
+            color: var(--color-primary);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .guest-counter button:hover {
+            background: var(--color-primary);
+            color: var(--color-cream);
+        }
+        .guest-counter input {
+            flex: 1;
+            text-align: center;
+            background: transparent;
+            border: none;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+        .btn-submit-light {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-primary);
+            color: var(--color-cream);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition);
+            margin-top: 1rem;
+        }
+        .btn-submit-light:hover {
+            background: var(--color-dark);
+            color: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .quick-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 5rem auto 0;
+            max-width: 1200px;
+        }
+        .quick-info-card {
+            background: var(--color-white);
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .quick-info-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+        .quick-info-image {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+        .quick-info-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+        .quick-info-card:hover .quick-info-image img {
+            transform: scale(1.08);
+        }
+        .quick-info-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(15, 7, 5, 0.4) 100%);
+        }
+        .quick-info-icon {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: var(--color-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+        }
+        .quick-info-content {
+            padding: 2.5rem 2rem 2rem;
+        }
+        .quick-info-card h5 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+        .quick-info-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        @media (max-width: 1000px) {
+            .reservation-card { grid-template-columns: 1fr; }
+            .reservation-side { min-height: 350px; }
+            .reservation-content { padding: 3rem 2rem; }
+            .quick-info-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .form-grid-light { grid-template-columns: 1fr; }
+            .form-group-light.full { grid-column: span 1; }
+            .reservation-side { padding: 3rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Ramachandra</div>
+            <div class="loader-tamil">ஹோட்டல் ராமசந்திரா</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-name">Ramachandra</span>
+                    <span class="logo-tamil">ஹோட்டல் ராமசந்திரா · Coonoor</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="tel:04232236353" class="header-phone">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>0423 223 6353</span>
+                    </a>
+                    <a href="reservation.html" class="btn-reserve">Reserve</a>
+                </div>
+                <div class="menu-toggle">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="page-banner-bg">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=80" alt="">
+        </div>
+        <div class="page-banner-content">
+            <div class="page-banner-script">Book Your Table</div>
+            <h1>Reservations</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <span class="current">Reservations</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION FORM -->
+    <section class="reservation-page">
+        <div class="container">
+
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag tag-center">Reserve a Table</span>
+                <h2>We're saving a <em>seat</em> for you</h2>
+                <p>Tell us when you'd like to visit and we'll prepare a memorable meal for you and your loved ones.</p>
+            </div>
+
+            <div class="reservation-card" data-aos="fade-up">
+
+                <div class="reservation-side">
+                    <div>
+                        <div style="font-family: var(--font-script); font-size: 2.5rem; color: var(--color-secondary); line-height: 1; margin-bottom: 0.5rem;">Welcome to</div>
+                        <h2>Hotel <em>Ramachandra</em></h2>
+                        <p style="color: rgba(244, 232, 216, 0.85);">A heritage of Tamil flavors waiting to be experienced. Reserve your table and let us prepare something memorable.</p>
+
+                        <ul class="reservation-info-list">
+                            <li>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <strong>Our Location</strong>
+                                    <span>30, Mount Road, Kumaran Nagar,<br>Coonoor, Tamil Nadu 643102</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <strong>Direct Reservations</strong>
+                                    <span>+91 (0423) 223 6353</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-clock"></i>
+                                <div>
+                                    <strong>Open Hours</strong>
+                                    <span>8:00 AM — 10:30 PM (All Days)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="reservation-quote">
+                        <i class="fa-solid fa-quote-left" style="color: var(--color-secondary); margin-right: 8px;"></i>
+                        Every meal here feels like coming home — that's the Ramachandra promise.
+                    </div>
+                </div>
+
+                <div class="reservation-content">
+                    <span class="section-tag">Booking Form</span>
+                    <h3>Reserve your <em>table</em></h3>
+                    <p>Please complete the form below. We'll send a confirmation via SMS or email within 30 minutes.</p>
+
+                    <form>
+                        <div class="form-grid-light">
+                            <div class="form-group-light">
+                                <label>First Name</label>
+                                <input type="text" class="form-control-light" placeholder="Your first name" required>
+                            </div>
+                            <div class="form-group-light">
+                                <label>Last Name</label>
+                                <input type="text" class="form-control-light" placeholder="Your last name" required>
+                            </div>
+                            <div class="form-group-light">
+                                <label>Phone Number</label>
+                                <input type="tel" class="form-control-light" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                            <div class="form-group-light">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control-light" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group-light">
+                                <label>Date of Visit</label>
+                                <input type="date" class="form-control-light" required>
+                            </div>
+                            <div class="form-group-light">
+                                <label>Preferred Time</label>
+                                <select class="form-control-light" required>
+                                    <option value="">Select a time</option>
+                                    <optgroup label="Breakfast">
+                                        <option>8:00 AM</option>
+                                        <option>9:00 AM</option>
+                                        <option>10:00 AM</option>
+                                    </optgroup>
+                                    <optgroup label="Lunch">
+                                        <option>12:00 PM</option>
+                                        <option>12:30 PM</option>
+                                        <option>1:00 PM</option>
+                                        <option>1:30 PM</option>
+                                        <option>2:00 PM</option>
+                                    </optgroup>
+                                    <optgroup label="Dinner">
+                                        <option>7:00 PM</option>
+                                        <option>7:30 PM</option>
+                                        <option>8:00 PM</option>
+                                        <option>8:30 PM</option>
+                                        <option>9:00 PM</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="form-group-light full">
+                                <label>Number of Guests</label>
+                                <div class="guest-counter">
+                                    <button type="button" onclick="this.nextElementSibling.value = Math.max(1, parseInt(this.nextElementSibling.value) - 1)">−</button>
+                                    <input type="number" min="1" max="20" value="2" readonly>
+                                    <button type="button" onclick="this.previousElementSibling.value = Math.min(20, parseInt(this.previousElementSibling.value) + 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="form-group-light full">
+                                <label>Occasion (Optional)</label>
+                                <select class="form-control-light">
+                                    <option value="">Select an occasion</option>
+                                    <option>Casual Dining</option>
+                                    <option>Birthday</option>
+                                    <option>Anniversary</option>
+                                    <option>Family Gathering</option>
+                                    <option>Business Meeting</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group-light full">
+                                <label>Special Requests</label>
+                                <textarea class="form-control-light" placeholder="Dietary preferences, allergies, seating preferences..."></textarea>
+                            </div>
+                            <div class="form-group-light full">
+                                <button type="submit" class="btn-submit-light">Confirm Reservation</button>
+                            </div>
+                            <div class="form-group-light full" style="margin-top: -0.5rem;">
+                                <p style="font-size: 0.8rem; color: var(--color-text-light); margin: 0; text-align: center;">
+                                    <i class="fa-solid fa-shield-halved" style="color: var(--color-primary);"></i>
+                                    Your information is safe with us. We'll only contact you about this reservation.
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="quick-info-grid">
+
+                <div class="quick-info-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quick-info-image">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop" alt="Easy table booking">
+                        <div class="quick-info-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    </div>
+                    <div class="quick-info-content">
+                        <h5>Easy Booking</h5>
+                        <p>Reserve up to 30 days in advance with instant confirmation.</p>
+                    </div>
+                </div>
+
+                <div class="quick-info-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="quick-info-image">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80&auto=format&fit=crop" alt="Menu planning">
+                        <div class="quick-info-icon"><i class="fa-solid fa-utensils"></i></div>
+                    </div>
+                    <div class="quick-info-content">
+                        <h5>Menu Planning</h5>
+                        <p>Pre-order signature dishes for special occasions and large groups.</p>
+                    </div>
+                </div>
+
+                <div class="quick-info-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="quick-info-image">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80&auto=format&fit=crop" alt="Group dining">
+                        <div class="quick-info-icon"><i class="fa-solid fa-people-group"></i></div>
+                    </div>
+                    <div class="quick-info-content">
+                        <h5>Group Dining</h5>
+                        <p>Special arrangements for groups of 10+ — call us directly.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="padding: 6rem 0; background: var(--color-bg-warm);">
+        <div class="container container-narrow">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag tag-center">Frequently Asked</span>
+                <h2>Common <em>questions</em></h2>
+                <p>Everything you need to know before your visit to Hotel Ramachandra.</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                <details data-aos="fade-up" style="background: var(--color-white); border-radius: 6px; padding: 1.5rem 2rem; box-shadow: var(--shadow-sm);">
+                    <summary style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center;">
+                        How do I confirm my reservation?
+                        <i class="fa-solid fa-plus" style="color: var(--color-primary);"></i>
+                    </summary>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">Once you submit the reservation form, we'll send you a confirmation via SMS and email within 30 minutes. You can also call us directly at 0423 223 6353 for instant confirmation.</p>
+                </details>
+
+                <details data-aos="fade-up" data-aos-delay="100" style="background: var(--color-white); border-radius: 6px; padding: 1.5rem 2rem; box-shadow: var(--shadow-sm);">
+                    <summary style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center;">
+                        Is there a cancellation policy?
+                        <i class="fa-solid fa-plus" style="color: var(--color-primary);"></i>
+                    </summary>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">We appreciate at least 4 hours notice for cancellations. There are no charges for canceled reservations, but we'd love to know if your plans change so we can accommodate other guests.</p>
+                </details>
+
+                <details data-aos="fade-up" style="background: var(--color-white); border-radius: 6px; padding: 1.5rem 2rem; box-shadow: var(--shadow-sm);">
+                    <summary style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center;">
+                        Do you accommodate large groups?
+                        <i class="fa-solid fa-plus" style="color: var(--color-primary);"></i>
+                    </summary>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">Yes! For groups of 10 or more, please call us directly so we can arrange the perfect seating and discuss menu options for your gathering.</p>
+                </details>
+
+                <details data-aos="fade-up" data-aos-delay="100" style="background: var(--color-white); border-radius: 6px; padding: 1.5rem 2rem; box-shadow: var(--shadow-sm);">
+                    <summary style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center;">
+                        Do you have vegetarian and vegan options?
+                        <i class="fa-solid fa-plus" style="color: var(--color-primary);"></i>
+                    </summary>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">Absolutely! Our menu has extensive vegetarian options including our signature South Indian thali, vegetable biryani, and traditional dosas. Please mention any dietary requirements in the special requests field.</p>
+                </details>
+
+                <details data-aos="fade-up" style="background: var(--color-white); border-radius: 6px; padding: 1.5rem 2rem; box-shadow: var(--shadow-sm);">
+                    <summary style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center;">
+                        Is parking available?
+                        <i class="fa-solid fa-plus" style="color: var(--color-primary);"></i>
+                    </summary>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">Yes, we have free parking available for our guests. Our location on Mount Road also offers easy access from both Coonoor and Wellington areas.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">Ramachandra</div>
+                    <div class="footer-tamil">ஹோட்டல் ராமசந்திரா</div>
+                    <p>Authentic South Indian cuisine served with warm Nilgiri hospitality. A heritage destination in the heart of Coonoor since decades.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Explore</h4>
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Home</a>
+                        <a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> About</a>
+                        <a href="menu.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Menu</a>
+                        <a href="gallery.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Gallery</a>
+                        <a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fa-solid fa-location-dot" style="color: var(--color-secondary);"></i> 30, Mount Road, Coonoor</a>
+                        <a href="tel:04232236353"><i class="fa-solid fa-phone" style="color: var(--color-secondary);"></i> 0423 223 6353</a>
+                        <a href="mailto:contact@hotelramachandra.com"><i class="fa-solid fa-envelope" style="color: var(--color-secondary);"></i> contact@hotelramachandra.com</a>
+                        <a href="#"><i class="fa-solid fa-clock" style="color: var(--color-secondary);"></i> 8:00 AM – 10:30 PM</a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p>Subscribe to receive seasonal menu updates and special offers from Ramachandra.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('input').placeholder='Subscribed ✓';">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>&copy; <span class="current-year">2025</span> Hotel Ramachandra. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // FAQ toggle icon
+        document.querySelectorAll('details').forEach(details => {
+            details.addEventListener('toggle', () => {
+                const icon = details.querySelector('summary i');
+                if (icon) icon.className = details.open ? 'fa-solid fa-minus' : 'fa-solid fa-plus';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Hotel Ramachandra Coonoor</title>
+    <meta name="description" content="Get in touch with Hotel Ramachandra Coonoor. Find our address, phone number, hours, and location on Mount Road.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%238B2331'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='55' fill='%23D4A574' text-anchor='middle' font-weight='600'%3ER%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Italianno&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+        .contact-card {
+            background: var(--color-white);
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--color-primary);
+            transform: scaleX(0);
+            transition: transform var(--transition);
+            transform-origin: left;
+            z-index: 3;
+        }
+        .contact-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+        .contact-card:hover::before { transform: scaleX(1); }
+        .contact-card-image {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: var(--color-cream);
+        }
+        .contact-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+        .contact-card:hover .contact-card-image img { transform: scale(1.08); }
+        .contact-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(15, 7, 5, 0.5) 100%);
+        }
+        .contact-card-icon {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: var(--color-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+        }
+        .contact-card:hover .contact-card-icon {
+            background: var(--color-dark);
+            color: var(--color-secondary);
+            transform: translateX(-50%) scale(1.1) rotate(8deg);
+        }
+        .contact-card-body {
+            padding: 2.5rem 1.5rem 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-card h5 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+        .contact-card p, .contact-card a {
+            color: var(--color-text-light);
+            font-size: 0.92rem;
+            margin: 0 0 0.25rem;
+            line-height: 1.6;
+            display: block;
+        }
+        .contact-card a:hover { color: var(--color-primary); }
+        .contact-card-tag {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+        .contact-form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .contact-form-image {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow-xl);
+        }
+        .contact-form-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+        .contact-form-image:hover img { transform: scale(1.05); }
+        .contact-form-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(15, 7, 5, 0.6) 100%);
+        }
+        .contact-form-image-content {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            color: var(--color-cream);
+            z-index: 1;
+        }
+        .contact-form-image-content h4 {
+            color: var(--color-cream);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-form-image-content p {
+            color: rgba(244, 232, 216, 0.85);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .contact-form-wrap {
+            background: var(--color-white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+        }
+        .form-light {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-light .form-group-light.full { grid-column: span 2; }
+        .form-group-light label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+        .form-control-light {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background: var(--color-bg-warm);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: var(--color-dark);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+        .form-control-light:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(139, 35, 49, 0.08);
+        }
+        textarea.form-control-light { min-height: 130px; resize: vertical; }
+        .btn-submit-light {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-primary);
+            color: var(--color-cream);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition);
+            margin-top: 0.5rem;
+        }
+        .btn-submit-light:hover {
+            background: var(--color-dark);
+            color: var(--color-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .map-section {
+            padding: 0;
+            margin-top: -2px;
+        }
+        .map-section iframe {
+            width: 100%;
+            height: 550px;
+            border: 0;
+            display: block;
+            filter: grayscale(0.15) sepia(0.05);
+        }
+        @media (max-width: 1100px) {
+            .contact-cards { grid-template-columns: repeat(2, 1fr); }
+            .contact-form-section { grid-template-columns: 1fr; }
+            .contact-form-image { aspect-ratio: 16/9; max-height: 400px; }
+        }
+        @media (max-width: 700px) {
+            .contact-cards { grid-template-columns: 1fr; }
+            .form-light { grid-template-columns: 1fr; }
+            .form-light .form-group-light.full { grid-column: span 1; }
+            .contact-form-wrap { padding: 2rem; }
+            .map-section iframe { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Ramachandra</div>
+            <div class="loader-tamil">ஹோட்டல் ராமசந்திரா</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-name">Ramachandra</span>
+                    <span class="logo-tamil">ஹோட்டல் ராமசந்திரா · Coonoor</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link active">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="tel:04232236353" class="header-phone">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>0423 223 6353</span>
+                    </a>
+                    <a href="reservation.html" class="btn-reserve">Reserve</a>
+                </div>
+                <div class="menu-toggle">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="page-banner-bg">
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1920&q=80" alt="">
+        </div>
+        <div class="page-banner-content">
+            <div class="page-banner-script">Get In Touch</div>
+            <h1>Contact Us</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <span class="current">Contact</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT CARDS -->
+    <section style="padding: 6rem 0 3rem; background: var(--color-bg);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag tag-center">We're Here For You</span>
+                <h2>Reach <em>out</em> to us</h2>
+                <p>Whether you have a question, a reservation request, or just want to say hello — we'd love to hear from you.</p>
+            </div>
+
+            <div class="contact-cards">
+
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-card-image">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80&auto=format&fit=crop" alt="Coonoor location">
+                        <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    </div>
+                    <div class="contact-card-body">
+                        <span class="contact-card-tag">Visit Us</span>
+                        <h5>Our Address</h5>
+                        <p>30, Mount Road, Kumaran Nagar,<br>Coonoor, Tamil Nadu 643102</p>
+                    </div>
+                </div>
+
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-card-image">
+                        <img src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?w=600&q=80&auto=format&fit=crop" alt="Call us">
+                        <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+                    </div>
+                    <div class="contact-card-body">
+                        <span class="contact-card-tag">Call Us</span>
+                        <h5>Phone Number</h5>
+                        <a href="tel:04232236353">+91 (0423) 223 6353</a>
+                        <a href="tel:04232236353">+91 98765 43210</a>
+                    </div>
+                </div>
+
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-card-image">
+                        <img src="https://images.unsplash.com/photo-1633113216330-19f5b86b5fcd?w=600&q=80&auto=format&fit=crop" alt="Email us">
+                        <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+                    </div>
+                    <div class="contact-card-body">
+                        <span class="contact-card-tag">Write to Us</span>
+                        <h5>Email Address</h5>
+                        <a href="mailto:contact@hotelramachandra.com">contact@hotelramachandra.com</a>
+                        <a href="mailto:reservations@hotelramachandra.com">reservations@hotelramachandra.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="contact-card-image">
+                        <img src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=600&q=80&auto=format&fit=crop" alt="Working hours">
+                        <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <div class="contact-card-body">
+                        <span class="contact-card-tag">Open Hours</span>
+                        <h5>Working Hours</h5>
+                        <p>Mon — Sun:<br>8:00 AM — 10:30 PM</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+            <div class="contact-form-section">
+
+                <div class="contact-form-image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=800&q=80" alt="Restaurant ambience">
+                    <div class="contact-form-image-content">
+                        <h4>We're listening</h4>
+                        <p>Your feedback helps us serve you better. Drop us a message — we read every one.</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap" data-aos="fade-left">
+                    <span class="section-tag">Send a Message</span>
+                    <h3 style="margin-bottom: 0.5rem;">Drop us a <em style="color: var(--color-primary); font-style: italic;">line</em></h3>
+                    <p style="color: var(--color-text-light); margin-bottom: 2rem;">We'll get back to you within 24 hours.</p>
+
+                    <form class="form-light">
+                        <div class="form-group-light">
+                            <label>Your Name</label>
+                            <input type="text" class="form-control-light" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group-light">
+                            <label>Phone</label>
+                            <input type="tel" class="form-control-light" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div class="form-group-light full">
+                            <label>Email</label>
+                            <input type="email" class="form-control-light" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group-light full">
+                            <label>Subject</label>
+                            <select class="form-control-light">
+                                <option>General Inquiry</option>
+                                <option>Reservation Question</option>
+                                <option>Catering Inquiry</option>
+                                <option>Feedback</option>
+                                <option>Press / Media</option>
+                            </select>
+                        </div>
+                        <div class="form-group-light full">
+                            <label>Message</label>
+                            <textarea class="form-control-light" placeholder="Tell us how we can help..." required></textarea>
+                        </div>
+                        <div class="form-group-light full">
+                            <button type="submit" class="btn-submit-light">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOURS / GETTING THERE -->
+    <section style="padding: 6rem 0; background: var(--color-bg-warm);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;" class="getting-there">
+
+                <div data-aos="fade-right">
+                    <span class="section-tag">Opening Hours</span>
+                    <h3 style="margin-bottom: 1rem;">Open <em style="color: var(--color-primary); font-style: italic;">every</em> day</h3>
+                    <p style="margin-bottom: 2rem; color: var(--color-text-light);">We welcome you for breakfast, lunch, and dinner — every day of the week.</p>
+
+                    <table class="hours-table">
+                        <tr class="monday"><td>Monday</td><td>8:00 AM — 10:30 PM</td></tr>
+                        <tr class="tuesday"><td>Tuesday</td><td>8:00 AM — 10:30 PM</td></tr>
+                        <tr class="wednesday"><td>Wednesday</td><td>8:00 AM — 10:30 PM</td></tr>
+                        <tr class="thursday"><td>Thursday</td><td>8:00 AM — 10:30 PM</td></tr>
+                        <tr class="friday"><td>Friday</td><td>8:00 AM — 11:00 PM</td></tr>
+                        <tr class="saturday"><td>Saturday</td><td>8:00 AM — 11:00 PM</td></tr>
+                        <tr class="sunday"><td>Sunday</td><td>8:00 AM — 10:30 PM</td></tr>
+                    </table>
+
+                    <div style="background: var(--color-white); padding: 1.25rem 1.5rem; margin-top: 2rem; border-radius: 6px; border-left: 4px solid var(--color-primary);">
+                        <p style="margin: 0; font-size: 0.9rem;"><i class="fa-solid fa-circle-info" style="color: var(--color-primary); margin-right: 0.5rem;"></i> Service hours may extend on holidays and festivals. Please call ahead.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <span class="section-tag">Getting Here</span>
+                    <h3 style="margin-bottom: 1rem;">Easy <em style="color: var(--color-primary); font-style: italic;">to find</em></h3>
+                    <p style="margin-bottom: 2rem; color: var(--color-text-light);">We're located on Mount Road in Kumaran Nagar — a short drive from anywhere in Coonoor or Wellington.</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--color-primary); color: var(--color-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fa-solid fa-train"></i></div>
+                            <div>
+                                <h5 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.25rem;">Coonoor Railway Station</h5>
+                                <p style="margin: 0; color: var(--color-text-light); font-size: 0.95rem;">2 km away · 5 min drive · Famous Nilgiri Mountain Railway</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--color-primary); color: var(--color-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fa-solid fa-bus"></i></div>
+                            <div>
+                                <h5 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.25rem;">Coonoor Bus Stand</h5>
+                                <p style="margin: 0; color: var(--color-text-light); font-size: 0.95rem;">1.5 km away · Regular buses to Ooty, Mettupalayam, Coimbatore</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--color-primary); color: var(--color-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fa-solid fa-plane"></i></div>
+                            <div>
+                                <h5 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.25rem;">Coimbatore Airport</h5>
+                                <p style="margin: 0; color: var(--color-text-light); font-size: 0.95rem;">75 km · 2 hr drive · Nearest international airport</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--color-primary); color: var(--color-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fa-solid fa-square-parking"></i></div>
+                            <div>
+                                <h5 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.25rem;">Free Parking</h5>
+                                <p style="margin: 0; color: var(--color-text-light); font-size: 0.95rem;">On-site parking available for guests · Easy access</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <style>
+            @media (max-width: 900px) {
+                .getting-there { grid-template-columns: 1fr !important; gap: 3rem !important; }
+            }
+        </style>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3914.7373869471196!2d76.79546!3d11.3530!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8829ac9c2e9b9%3A0x9a8e9b2d8d8e9b2d!2sHotel%20Ramachandra%2C%20Coonoor!5e0!3m2!1sen!2sin!4v1716000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-banner-content" data-aos="fade-up">
+            <h2>Ready to <em>visit us</em>?</h2>
+            <p>Reserve your table now and let us welcome you with the warmth of Tamil hospitality.</p>
+            <a href="reservation.html" class="btn btn-gold">Reserve a Table <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">Ramachandra</div>
+                    <div class="footer-tamil">ஹோட்டல் ராமசந்திரா</div>
+                    <p>Authentic South Indian cuisine served with warm Nilgiri hospitality. A heritage destination in the heart of Coonoor since decades.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Explore</h4>
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Home</a>
+                        <a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> About</a>
+                        <a href="menu.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Menu</a>
+                        <a href="gallery.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Gallery</a>
+                        <a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem; color: var(--color-secondary);"></i> Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fa-solid fa-location-dot" style="color: var(--color-secondary);"></i> 30, Mount Road, Coonoor</a>
+                        <a href="tel:04232236353"><i class="fa-solid fa-phone" style="color: var(--color-secondary);"></i> 0423 223 6353</a>
+                        <a href="mailto:contact@hotelramachandra.com"><i class="fa-solid fa-envelope" style="color: var(--color-secondary);"></i> contact@hotelramachandra.com</a>
+                        <a href="#"><i class="fa-solid fa-clock" style="color: var(--color-secondary);"></i> 8:00 AM – 10:30 PM</a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p>Subscribe to receive seasonal menu updates and special offers from Ramachandra.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('input').placeholder='Subscribed ✓';">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>&copy; <span class="current-year">2025</span> Hotel Ramachandra. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
